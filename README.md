@@ -1,5 +1,7 @@
 # SRAC Jira Evidence Exporter
 
+> The [Jira Cloud adapter](https://github.com/SRAC-Project/srac-adapters/tree/main/adapters/jira) has moved to `adapters/jira/` in `SRAC-Project/srac-adapters`. For current source, installation instructions, and updates, use the new location.
+
 A free, open-source, **read-only** Jira Cloud exporter that packages issue-level engineering and governance evidence for Safety Relevance Assertion Capability (SRAC) evaluation.
 
 Jira remains the system of record. This tool does not create, edit, transition, comment on, or otherwise modify Jira issues.
@@ -23,8 +25,8 @@ Jira remains the system of record. This tool does not create, edit, transition, 
 ## Install
 
 ```bash
-git clone https://github.com/SRAC-Project/srac-jira.git
-cd srac-jira
+git clone https://github.com/SRAC-Project/srac-adapters.git
+cd srac-adapters/adapters/jira
 python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # macOS/Linux:
