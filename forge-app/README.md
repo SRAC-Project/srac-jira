@@ -23,8 +23,9 @@ The JSON is displayed in a read-only text area for copying and saving as a local
 Run these commands from this directory with Node.js and the Atlassian Forge CLI installed:
 
 ```bash
-npm install
+npm ci
 npm test
+npm audit --audit-level=low
 forge lint
 forge deploy -e development
 forge install -e development
@@ -54,3 +55,9 @@ forge tunnel
 7. Submit the listing for Atlassian review.
 
 A registered app ID does not mean the app has been deployed or published. Marketplace publication requires the remaining steps above.
+
+## Dependencies and customer information
+
+Commit `package-lock.json` when updating dependencies and use `npm ci` for reproducible installs. CI audits the locked dependency tree and fails on any reported advisory. The `prosemirror-view` override keeps Atlassian's transitive editor dependency on the patched 1.x release for [GHSA-c8x8-7fp4-3x9w](https://github.com/advisories/GHSA-c8x8-7fp4-3x9w); review it when upgrading Forge packages.
+
+See the [privacy notice](PRIVACY.md), [support information](SUPPORT.md), and [Apache-2.0 source license](../LICENSE). Marketplace partner publication and agreement acceptance are separate from deployment.
