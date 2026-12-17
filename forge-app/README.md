@@ -14,9 +14,9 @@ This directory contains the Jira Cloud Marketplace app. The repository's existin
 
 The Jira issue panel exports the current issue's fields and the changelog returned by Jira. It produces a canonical JSON evidence object and SHA-256 digest. It does not create, update, transition, comment on, or delete Jira records.
 
-Approval-related fields are exported as Jira returns them; the app does not interpret a field value as proof of an approved safety determination. Jira's changelog may be paginated or permission-limited. The panel flags when the returned changelog count is less than Jira's reported total.
+Approval-related fields are exported as Jira returns them; the app does not interpret a field value as proof of an approved safety determination. Jira's changelog may be paginated or permission-limited. The panel marks history complete only when Jira supplies histories, a nonnegative total, and a zero start offset, and the returned count equals the total. Missing metadata or a partial page triggers a warning.
 
-The JSON is displayed for copying and saving as a local file. No evidence payload is stored by this app.
+The JSON is displayed in a read-only text area for copying and saving as a local file. The SHA-256 covers the exact displayed UTF-8 JSON bytes (sorted object keys, two-space indentation, no trailing newline). Changing whitespace or line endings changes the digest. No evidence payload is stored by this app.
 
 ## Development
 
@@ -24,6 +24,7 @@ Run these commands from this directory with Node.js and the Atlassian Forge CLI 
 
 ```bash
 npm install
+npm test
 forge lint
 forge deploy -e development
 forge install -e development

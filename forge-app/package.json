@@ -5,7 +5,8 @@
   "description": "Read-only Jira Cloud issue evidence panel for SRAC evaluation",
   "main": "src/index.js",
   "scripts": {
-    "lint": "forge lint"
+    "lint": "forge lint",
+    "test": "node --test"
   },
   "dependencies": {
     "@forge/api": "^6.0.0",

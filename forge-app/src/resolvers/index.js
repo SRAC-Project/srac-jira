@@ -1,6 +1,6 @@
 import Resolver from "@forge/resolver";
 import api, { route } from "@forge/api";
-import { createHash } from "crypto";
+import { serializeEvidence, normalizeChangelog } from "./evidence.cjs";
 
 const resolver = new Resolver();
 
@@ -21,7 +21,6 @@ resolver.define("export-issue-evidence", async ({ payload }) => {
   }
 
   const issue = await response.json();
-  const changelog = issue.changelog ?? { total: 0, maxResults: 0, startAt: 0, histories: [] };
   const evidence = {
     schema: "srac-jira-evidence/1.0",
     source: {
@@ -36,13 +35,7 @@ resolver.define("export-issue-evidence", async ({ payload }) => {
       exportedAt: new Date().toISOString()
     },
     fields: issue.fields ?? {},
-    changelog: {
-      total: changelog.total ?? changelog.histories?.length ?? 0,
-      maxResults: changelog.maxResults ?? null,
-      startAt: changelog.startAt ?? 0,
-      histories: changelog.histories ?? [],
-      complete: (changelog.histories?.length ?? 0) >= (changelog.total ?? 0)
-    },
+    changelog: normalizeChangelog(issue.changelog),
     evidenceBoundary: {
       jiraRemainsSystemOfRecord: true,
       readOnlyExport: true,
@@ -52,11 +45,11 @@ resolver.define("export-issue-evidence", async ({ payload }) => {
     }
   };
 
-  const canonical = JSON.stringify(evidence);
-  const sha256 = createHash("sha256").update(canonical, "utf8").digest("hex");
+  const { json, sha256 } = serializeEvidence(evidence);
 
   return {
     evidence,
+    json,
     sha256,
     filename: `${issue.key}.srac-evidence.json`
   };

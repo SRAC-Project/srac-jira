@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import ForgeReconciler, {
   Button,
   Heading,
+  TextArea,
+  Label,
   SectionMessage,
   Spinner,
   Stack,
@@ -67,11 +69,12 @@ const App = () => {
           <Text>
             Select and copy the JSON below to save it as the filename shown above.
           </Text>
-          <Text>{JSON.stringify(result.evidence, null, 2)}</Text>
+          <Label labelFor="evidence-json">Evidence JSON</Label>
+          <TextArea id="evidence-json" name="evidence-json" value={result.json} isReadOnly />
           {!result.evidence.changelog.complete && (
             <SectionMessage appearance="warning">
               <Text>
-                Jira returned only part of the issue changelog. Treat this export
+                The issue changelog is incomplete or its completeness is unknown. Treat this export
                 as incomplete history and verify against Jira before using it as
                 audit evidence.
               </Text>
