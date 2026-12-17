@@ -23,4 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+          cache: npm
+          cache-dependency-path: forge-app/package-lock.json
+      - run: npm ci --prefix forge-app --ignore-scripts
+      - run: npm audit --prefix forge-app --audit-level=low
       - run: npm test --prefix forge-app
